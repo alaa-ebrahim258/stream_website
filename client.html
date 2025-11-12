@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل العميل | شركة ستريم للنقل</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(to bottom right, #eef3f9, #d7e3f0);
+      color: #002147;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      font-size: 1.6em;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    #client-details {
+      margin: 50px auto;
+      max-width: 800px;
+      background: white;
+      padding: 40px 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+    }
+
+    #client-details:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    #client-details h1 {
+      color: #003366;
+      font-size: 2em;
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    #client-details img {
+      width: 280px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 20px 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    #client-details img:hover {
+      transform: scale(1.05);
+    }
+
+    #client-details p {
+      font-size: 1.1em;
+      color: #333;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+
+    a.back-link {
+      display: inline-block;
+      text-decoration: none;
+      background-color: #0077b6;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    a.back-link:hover {
+      background-color: #00bfff;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 191, 255, 0.3);
+    }
+
+    footer {
+      background: #003366;
+      color: #fff;
+      padding: 15px;
+      margin-top: 60px;
+      font-size: 0.9em;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>تفاصيل العميل</header>
+
+  <div id="client-details"></div>
+
+  <footer>© 2025 شركة ستريم للنقل - جميع الحقوق محفوظة</footer>
+
+  <script>
+    const clientsData = {
+      1: { name: "شركة النقل السريع", desc: "تعاون ناجح في خدمات النقل السريع داخل القاهرة الكبرى.", image: "images/client1.jpeg" },
+      2: { name: "شركة اللوجستيات الحديثة", desc: "نوفر حلول توزيع فعّالة ساهمت في تحسين عملياتهم اللوجستية.", image: "images/client2.jpeg" },
+      3: { name: "شركة المنتجات الحساسة", desc: "شراكة قائمة على الثقة والجودة في نقل المنتجات الحساسة.", image: "images/client3.jpeg" },
+      4: { name: "شركة التوزيع الدقيق", desc: "نعمل معًا لتوفير خدمات نقل دقيقة تلبي متطلبات عملائهم.", image: "images/client4.jpeg" },
+      5: { name: "شركة الدعم اللوجستي", desc: "ساهمنا في دعم عملياتهم اليومية من خلال التوزيع المنتظم.", image: "images/client5.jpeg" },
+      6: { name: "شركة الإمداد المتكاملة", desc: "تعاون مميز في إدارة سلاسل الإمداد والنقل داخل المحافظات.", image: "images/client6.jpeg" },
+      7: { name: "شركة النقل المتكامل", desc: "حلول نقل متكاملة لمختلف أنواع البضائع.", image: "images/client7.jpeg" },
+      8: { name: "شركة النقل بين المحافظات", desc: "دعم شامل لعمليات النقل بين المحافظات.", image: "images/client8.jpeg" },
+      9: { name: "شركة التوزيع الذكي", desc: "شراكة استراتيجية في خدمات التوزيع الذكي.", image: "images/client9.jpeg" },
+      10: { name: "شركة النقل المستدام", desc: "مشاركة فعالة في تطوير منظومة النقل المستدام.", image: "images/client10.jpeg" }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const client = clientsData[id];
+    const container = document.getElementById("client-details");
+
+    if (client) {
+      container.innerHTML = `
+        <h1>${client.name}</h1>
+        <img src="${client.image}" alt="${client.name}">
+        <p>${client.desc}</p>
+        <a href="index.html" class="back-link">🔙 الرجوع إلى الصفحة الرئيسية</a>
+      `;
+    } else {
+      container.innerHTML = `
+        <h2>⚠️ لم يتم العثور على بيانات هذا العميل</h2>
+        <a href="index.html" class="back-link">🔙 الرجوع إلى الصفحة الرئيسية</a>
+      `;
+    }
+  </script>
+</body>
+</html>

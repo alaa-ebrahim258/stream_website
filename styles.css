@@ -1,0 +1,633 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(to bottom, #d4dae3, #b0bed1);
+  color: #222;
+}
+
+/* ===== الشريط العلوي ===== */
+.topbar {
+  background: linear-gradient(90deg, #001f3f, #003b7a);
+  color: white;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 14px 60px;
+  font-size: 16px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.topbar .links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  transition: 0.3s ease;
+  font-weight: 500;
+}
+
+.topbar .links a:hover {
+  color: #00bfff;
+  text-shadow: 0 0 10px #00bfff;
+}
+
+/* ===== الهيدر ===== */
+header {
+  background: linear-gradient(90deg, #002147, #004080);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 80px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.company-name {
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+}
+
+.logo img {
+  height: 80px;
+  border-radius: 10px;
+  transition: transform 0.4s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.08);
+}
+
+/* ===== القسم الترحيبي ===== */
+.hero {
+  background: linear-gradient(rgba(0, 33, 71, 0.75), rgba(0, 33, 71, 0.75)),
+    url("images/truck1.jfif") center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+}
+
+.hero-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.hero-inner h1 {
+  font-size: 45px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.hero-inner p {
+  font-size: 22px;
+  margin-bottom: 35px;
+  color: #d8e6f3;
+}
+
+.btn {
+  background-color: #00bfff;
+  color: white;
+  padding: 14px 35px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: white;
+  color: #002147;
+  transform: scale(1.05);
+}
+
+/* ===== معرض الشاحنات ===== */
+.gallery {
+  text-align: center;
+  padding: 90px 30px;
+  background: linear-gradient(to bottom right, #c3ccda, #a2b5cd);
+}
+
+.gallery h2 {
+  font-size: 34px;
+  color: #002147;
+  margin-bottom: 45px;
+  font-weight: 700;
+}
+
+.gallery-images {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 35px;
+}
+
+.service-card {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.6s ease;
+}
+
+.service-card:hover img {
+  transform: scale(1.1);
+}
+
+.service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 33, 71, 0.9);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  padding: 20px;
+}
+
+.service-card:hover .overlay {
+  opacity: 1;
+}
+
+.overlay h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #00bfff;
+}
+
+.overlay p {
+  font-size: 16px;
+  color: #e0e0e0;
+}
+
+/* ===== من نحن ===== */
+.about {
+  background: linear-gradient(to top right, #a4b3c6, #cdd6e2);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.about h2 {
+  color: #002147;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.about p {
+  font-size: 18px;
+  max-width: 850px;
+  margin: 0 auto;
+  line-height: 1.9;
+  color: #1e1e1e;
+}
+
+/* ===== الفوتر ===== */
+footer {
+  text-align: center;
+  background: linear-gradient(90deg, #001f3f, #003b7a);
+  color: white;
+  padding: 25px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== الحركات ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .gallery-images {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .service-card {
+    width: 90%;
+  }
+
+  .company-name {
+    font-size: 26px;
+  }
+
+  .hero-inner h1 {
+    font-size: 32px;
+  }
+}
+/* ===== صفحة الخدمات ===== */
+/* ===== صفحة الخدمات ===== */
+/* ===== صفحة الخدمات ===== */
+.services-page {
+  padding: 100px 40px;
+  background: linear-gradient(to bottom right, #c7d0de, #a2b5cd);
+  text-align: center;
+  min-height: 100vh;
+}
+
+.services-page h2 {
+  font-size: 36px;
+  color: #002147;
+  margin-bottom: 60px;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+/* الحاوية الرئيسية */
+.services-container {
+  display: flex;
+  flex-wrap: wrap; /* يسمح بالانتقال للسطر التالي في الشاشات الصغيرة */
+  justify-content: center;
+  align-items: stretch;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* كل كارت خدمة */
+.service-box {
+  background: linear-gradient(180deg, #f8fafc, #d9e3f1);
+  border-radius: 18px;
+  width: 350px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.service-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.service-box:hover img {
+  transform: scale(1.08);
+}
+
+/* محتوى الخدمة */
+.service-content {
+  padding: 25px 20px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.service-content h3 {
+  font-size: 22px;
+  color: #002147;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.service-content p {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+.service-content ul {
+  list-style-type: "✔ ";
+  color: #002147;
+  font-size: 15px;
+  line-height: 1.
+}
+/* ===== قسم شركاؤنا في النجاح ===== */
+/* ===== قسم شركاؤنا في النجاح (clients section) ===== */
+.clients {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(to bottom right, #e8edf3, #c7d2e0);
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.clients h2 {
+  font-size: 2.2em;
+  color: #002147;
+  margin-bottom: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.clients p {
+  color: #444;
+  font-size: 1.1em;
+  max-width: 700px;
+  margin: 0 auto 50px;
+  line-height: 1.8;
+}
+
+/* شبكة الشعارات */
+.clients-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 35px;
+  justify-items: center;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* كل عنصر شعار */
+.clients-logos figure {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 15px 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  border-top: 4px solid #00bfff;
+  width: 100%;
+  max-width: 200px;
+}
+
+.clients-logos figure:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #0077b6;
+}
+
+/* صورة الشعار */
+.clients-logos img {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: grayscale(30%);
+  transition: all 0.4s ease;
+}
+
+.clients-logos figure:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.08);
+}
+
+/* اسم العميل */
+.clients-logos figcaption {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: #003366;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* حركة الظهور */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* للموبايل */
+@media (max-width: 768px) {
+  .clients h2 {
+    font-size: 1.8em;
+  }
+
+  .clients p {
+    font-size: 1em;
+  }
+
+  .clients-logos {
+    gap: 25px;
+  }
+
+  .clients-logos img {
+    height: 90px;
+  }
+}
+
+
+.clients-logos figcaption {
+  margin-top: 10px;
+  font-size: 0.95em;
+  color: #003366;
+  line-height: 1.6;
+}
+
+
+/* حركة ظهور جميلة */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* استجابة الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .clients-logos img {
+    width: 120px;
+  }
+}
+/* ===== صفحة التواصل ===== */
+.contact-section {
+  background: linear-gradient(to bottom right, #d7deea, #a6b8cf);
+  padding: 100px 30px;
+  text-align: center;
+  min-height: 100vh;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.contact-section h2 {
+  font-size: 36px;
+  color: #002147;
+  margin-bottom: 15px;
+  font-weight: 700;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.contact-section p {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 50px;
+  line-height: 1.8;
+}
+
+/* ===== الحاوية ===== */
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ===== نموذج التواصل ===== */
+.contact-form {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  flex: 1;
+  min-width: 330px;
+  max-width: 500px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.contact-form label {
+  display: block;
+  font-weight: 600;
+  color: #002147;
+  margin-bottom: 8px;
+  text-align: right;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1.5px solid #ccc;
+  font-size: 15px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #00bfff;
+  box-shadow: 0 0 8px rgba(0, 191, 255, 0.4);
+  outline: none;
+}
+
+.contact-form button {
+  background: linear-gradient(90deg, #00bfff, #0077b6);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(90deg, #009acd, #004e92);
+  transform: scale(1.05);
+}
+
+/* ===== معلومات التواصل ===== */
+.contact-info {
+  background: linear-gradient(180deg, #f8fafd, #dee7f3);
+  padding: 40px 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  text-align: right;
+}
+
+.contact-info h3 {
+  font-size: 24px;
+  color: #002147;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #00bfff;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.contact-info p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.contact-info .btn {
+  display: inline-block;
+  background: #00bfff;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.contact-info .btn:hover {
+  background: #004080;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+/* ===== للموبايل ===== */
+@media (max-width: 768px) {
+  .contact-container {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .contact-form,
+  .contact-info {
+    max-width: 100%;
+  }
+}
